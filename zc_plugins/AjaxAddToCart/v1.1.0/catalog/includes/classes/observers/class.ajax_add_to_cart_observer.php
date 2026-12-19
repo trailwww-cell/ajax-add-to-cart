@@ -170,6 +170,9 @@ class ajax_add_to_cart_observer extends base
                 $p1 = null;
                 $this->notify('NOTIFY_AJAX_ADD_TO_CART_FILTER_RESPONSE', $p1, $response);
 
+                // The modal uses text(), while the header still consumes the formatted HTML.
+                $response['cartTotalText'] = html_entity_decode(strip_tags((string) ($response['cartTotal'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
                 while (ob_get_level() > 0) {
                     if (!@ob_end_clean()) break;
                 }

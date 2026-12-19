@@ -181,7 +181,7 @@
                         $('#aatc-icon').html('&#10004;').removeClass('error').addClass('success');
                         $('#aatc-msg').html(successMsg);
                         $('#aatc-count').text(response.cartCount);
-                        $('#aatc-total').text(response.cartTotal);
+                        $('#aatc-total').text(response.cartTotalText !== undefined ? response.cartTotalText : response.cartTotal);
                         $('#aatc-totals').show();
                     } else {
                         var errorMsg = response.messages.length > 0 ? response.messages.join('<br>') : '<?= JSCRIPT_AJAX_CART_ERROR_REQUEST ?>';
